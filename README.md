@@ -37,3 +37,5 @@ This repository serves as the foundation for the project. Key areas for future d
 	•	Primary Data Pipeline: Building out functionality for coaches to submit rosters and for timers to submit official results, reducing reliance on scraping.
 	•	"Meet Hubs": Creating dedicated pages for major invitationals that aggregate all related content (previews, photos, results, analysis).
 	•	User Accounts & Community: Developing a full-featured forum with user profiles and notifications.
+
+ 
