@@ -1,0 +1,568 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'; min-height: 15.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en" class="dark"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;The Colorado XC Nexus&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--background: #111827;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--surface: #1F2937;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--primary: #38BDF8;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--primary-muted: #0284c7;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--text-primary: #F3F4F6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--text-secondary: #9CA3AF;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--border: #374151;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html { scroll-behavior: smooth; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--background);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--text-primary);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.hero-gradient { background: radial-gradient(circle at top, rgba(56, 189, 248, 0.2), transparent 50%); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.accent-color { color: var(--primary); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--surface);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.3s ease, box-shadow 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-5px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 15px -3px rgba(56, 189, 248, 0.1), 0 4px 6px -2px rgba(56, 189, 248, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-link { position: relative; transition: color 0.2s ease-in-out; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-link:hover, .nav-link.active { color: var(--primary); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-link.active::after {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content: ''; position: absolute; bottom: -4px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 0; width: 100%; height: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--primary);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn { transition: background-color 0.3s ease, transform 0.3s ease; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn:hover { transform: scale(1.05); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.view { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.view.active { display: block; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-overlay {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed; top: 0; left: 0; right: 0; bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: rgba(0, 0, 0, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex; align-items: center; justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 100; opacity: 0; visibility: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: opacity 0.3s ease, visibility 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-overlay.active { opacity: 1; visibility: visible; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-content {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--surface); border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 0.75rem; padding: 2rem; width: 90%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 60rem; max-height: 90vh; overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(0.95); transition: transform 0.3s ease; position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-overlay.active .modal-content { transform: scale(1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0.5rem 1rem; border-radius: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid transparent; font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-btn.active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--primary);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: rgba(56, 189, 248, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: var(--primary);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ranking-table tr:hover { background-color: #2a374a; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ranking-table .clickable-name { cursor: pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ranking-table .clickable-name:hover { color: var(--primary); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.prose h2 { color: white; margin-bottom: 1em; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.prose h3 { color: var(--primary); margin-top: 1.5em; margin-bottom: 0.5em; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.prose strong { color: var(--text-primary); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.prose p { color: var(--text-secondary); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="antialiased"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header id="header" class="bg-gray-900/80 backdrop-blur-sm sticky top-0 z-50 header-shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;nav class="container mx-auto px-6 py-4 flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>&lt;a href="#" class="nav-link flex items-center space-x-2 text-2xl font-bold text-white" data-view="home"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;svg class="h-8 w-8 text-sky-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.82m5.84-2.56a16.5 16.5 0 01-2.08 2.08M15.59 14.37A16.5 16.5 0 0118 10.5a16.5 16.5 0 01-2.41 3.87m-5.84-7.38a16.5 16.5 0 01-2.08-2.08M9.75 11.25A16.5 16.5 0 017.5 7.5a16.5 16.5 0 012.25 3.75m-3.75 0h-.008v.008H6v-.008zm.375 0a16.5 16.5 0 01-2.08-2.08M6.375 9.17A16.5 16.5 0 014.125 12.5m12.25 0a16.5 16.5 0 01-2.25 3.75M17.625 15.83A16.5 16.5 0 0115.375 12.5m-3.75 0h.008v.008h-.008v-.008z" /&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h1&gt;CO&lt;span class="accent-color"&gt;XC&lt;/span&gt; Nexus&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="hidden md:flex items-center space-x-8" id="desktop-nav"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#" class="nav-link pb-1 text-gray-300" data-view="analytics"&gt;Rankings&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#" class="nav-link pb-1 text-gray-300" data-view="simulator"&gt;Simulator&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#" class="nav-link pb-1 text-gray-300" data-view="press-box"&gt;Articles&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#" class="nav-link pb-1 text-gray-300" data-view="clubhouse"&gt;Community&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#" class="nav-link pb-1 text-gray-300" data-view="about"&gt;About&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>&lt;button id="mobile-menu-button" class="md:hidden text-white"&gt;&lt;svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#" class="block nav-link text-gray-300" data-view="analytics"&gt;Rankings&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#" class="block nav-link text-gray-300" data-view="simulator"&gt;Simulator&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#" class="block nav-link text-gray-300" data-view="press-box"&gt;Articles&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#" class="block nav-link text-gray-300" data-view="clubhouse"&gt;Community&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#" class="block nav-link text-gray-300" data-view="about"&gt;About&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- HOME VIEW (Dashboard) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="home-view" class="view active"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>&lt;section class="relative py-24 md:py-32 overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="absolute inset-0 hero-gradient"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="container mx-auto px-6 text-center relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight"&gt;Beyond The Finish Line.&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="mt-4 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto"&gt;The new home of Colorado Cross Country. Expert analysis, in-depth storytelling, and a passionate community converge.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section class="py-20 bg-gray-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="container mx-auto px-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid lg:grid-cols-3 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="lg:col-span-1 space-y-6"&gt;&lt;h3 class="text-2xl font-bold text-white border-b-2 border-sky-500 pb-2"&gt;At The Top&lt;/h3&gt;&lt;div class="card ranking-card rounded-lg p-4 space-y-4"&gt;&lt;h4 class="font-semibold text-center"&gt;Boys Power Rankings&lt;/h4&gt;&lt;div class="flex items-center space-x-3"&gt;&lt;span class="text-3xl font-bold accent-color"&gt;1&lt;/span&gt;&lt;div&gt;&lt;p class="font-bold text-white" id="top-boy-name"&gt;Benjamin Anderson&lt;/p&gt;&lt;p class="text-sm text-gray-400" id="top-boy-school"&gt;Mountain Vista&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="card ranking-card rounded-lg p-4 space-y-4"&gt;&lt;h4 class="font-semibold text-center"&gt;Girls Power Rankings&lt;/h4&gt;&lt;div class="flex items-center space-x-3"&gt;&lt;span class="text-3xl font-bold accent-color"&gt;1&lt;/span&gt;&lt;div&gt;&lt;p class="font-bold text-white" id="top-girl-name"&gt;Addison Ritzenhein&lt;/p&gt;&lt;p class="text-sm text-gray-400" id="top-girl-school"&gt;Niwot&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;a href="#" class="nav-link text-sky-400 font-semibold hover:text-sky-300" data-view="analytics"&gt;View Full Rankings &amp;rarr;&lt;/a&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="lg:col-span-1"&gt;&lt;h3 class="text-2xl font-bold text-white border-b-2 border-sky-500 pb-2 mb-6"&gt;Featured Article&lt;/h3&gt;&lt;div class="card rounded-xl overflow-hidden flex flex-col h-full"&gt;&lt;img src="https://placehold.co/600x400/1F2937/38BDF8?text=Our+Method" alt="Runner on a trail" class="w-full h-48 object-cover"&gt;&lt;div class="p-6 flex flex-col flex-grow"&gt;&lt;span class="text-sky-400 text-sm font-semibold"&gt;METHODOLOGY&lt;/span&gt;&lt;h4 class="text-xl font-bold text-white mt-2"&gt;Speed Ratings by Reference Runner&lt;/h4&gt;&lt;p class="text-gray-400 mt-2 flex-grow"&gt;The foundational article explaining our method for determining accurate, cross-course speed ratings.&lt;/p&gt;&lt;button class="mt-4 text-sky-400 font-semibold hover:text-sky-300 self-start article-btn" data-article="methodology"&gt;Read More &amp;rarr;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="lg:col-span-1"&gt;&lt;h3 class="text-2xl font-bold text-white border-b-2 border-sky-500 pb-2 mb-6"&gt;Hot Topics&lt;/h3&gt;&lt;div class="card rounded-xl p-6 space-y-4"&gt;&lt;h4 class="font-bold text-lg text-white"&gt;From The Clubhouse&lt;/h4&gt;&lt;div class="space-y-4"&gt;&lt;div&gt;&lt;a href="#" class="font-semibold text-gray-200 hover:text-sky-400"&gt;Niwot Girls: Can the Dynasty be Challenged?&lt;/a&gt;&lt;p class="text-sm text-gray-500"&gt;38 Replies&lt;/p&gt;&lt;/div&gt;&lt;div class="border-t border-gray-700 pt-4"&gt;&lt;a href="#" class="font-semibold text-gray-200 hover:text-sky-400"&gt;5A Boys State Title Predictions&lt;/a&gt;&lt;p class="text-sm text-gray-500"&gt;14 Replies&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;a href="#" class="nav-link text-sky-400 font-semibold hover:text-sky-300 pt-4 block" data-view="clubhouse"&gt;Join The Conversation &amp;rarr;&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ANALYTICS VIEW (Rankings) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="analytics-view" class="view py-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="container mx-auto px-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-4xl font-bold text-white text-center mb-4"&gt;State Rankings&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-center text-gray-400 mb-10"&gt;Full individual rankings for the 2025 season. Click any athlete to view their profile.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-center mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="gender-tabs" class="flex space-x-2 p-1 bg-gray-800 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="tab-btn active" data-gender="boys"&gt;Boys&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="tab-btn" data-gender="girls"&gt;Girls&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="card rounded-xl p-2 md:p-6 overflow-x-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;table class="w-full text-left ranking-table"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;thead&gt;&lt;tr class="border-b border-gray-700"&gt;&lt;th class="p-4 text-sm text-gray-400"&gt;Rank&lt;/th&gt;&lt;th class="p-4 text-sm text-gray-400"&gt;Name&lt;/th&gt;&lt;th class="p-4 text-sm text-gray-400 hidden sm:table-cell"&gt;Grade&lt;/th&gt;&lt;th class="p-4 text-sm text-gray-400"&gt;School&lt;/th&gt;&lt;th class="p-4 text-sm text-gray-400"&gt;Time&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tbody id="rankings-table-body"&gt;&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- SIMULATOR VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="simulator-view" class="view py-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="container mx-auto px-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-4xl font-bold text-white text-center mb-4"&gt;Race Simulator&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-center text-gray-400 mb-10"&gt;Build a virtual meet and simulate the outcome using our data-driven model.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Setup Column --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card rounded-xl p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xl font-bold text-white mb-4"&gt;Meet Setup&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="team-select" class="block text-sm font-medium text-gray-300 mb-1"&gt;Add Team&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;select id="team-select" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:ring-sky-500 focus:border-sky-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;!-- Options will be populated by JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="add-team-btn" class="w-full bg-sky-600 text-white font-semibold py-2 rounded-lg btn hover:bg-sky-700 mb-6"&gt;Add Team to Race&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="font-semibold text-white mb-2"&gt;Competing Teams (&lt;span id="team-count"&gt;0&lt;/span&gt;)&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="sim-teams-list" class="space-y-2 max-h-60 overflow-y-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Teams added here by JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="simulate-race-btn" class="w-full bg-sky-500 text-white font-bold py-3 rounded-lg btn hover:bg-sky-600 mt-6 disabled:opacity-50 disabled:cursor-not-allowed" disabled&gt;Simulate Race&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Results Column --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card rounded-xl p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;h3 class="text-xl font-bold text-white mb-4"&gt;Simulated Results&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div id="sim-results-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;p class="text-gray-400"&gt;Results will appear here after simulation.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ATHLETE PROFILE VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="athlete-profile-view" class="view py-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="container mx-auto px-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;button id="back-to-rankings" class="text-sky-400 font-semibold hover:text-sky-300 mb-8"&gt;&amp;larr; Back to Rankings&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;div class="grid grid-cols-1 lg:grid-cols-3 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="lg:col-span-1 card rounded-xl p-6 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img src="https://placehold.co/128x128/374151/9CA3AF?text=Athlete" alt="Athlete avatar" class="rounded-full mx-auto mb-4 w-32 h-32"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 id="athlete-name" class="text-3xl font-bold text-white"&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p id="athlete-school" class="text-lg text-gray-400"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p id="athlete-grade" class="text-gray-500"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="lg:col-span-2 card rounded-xl p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-2xl font-bold text-white mb-4"&gt;Performance Overview&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="grid grid-cols-2 gap-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="bg-gray-800 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-sm text-gray-400"&gt;State Rank&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p id="athlete-rank" class="text-2xl font-bold text-sky-400"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>&lt;div class="bg-gray-800 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-sm text-gray-400"&gt;Season Best (5K)&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p id="athlete-time" class="text-2xl font-bold text-sky-400"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="mt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-semibold text-lg mb-2"&gt;Speed Rating Progression&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="bg-gray-800 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;canvas id="performance-chart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Other Views (Press Box, Clubhouse, About) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="press-box-view" class="view py-20"&gt; &lt;div class="container mx-auto px-6"&gt;&lt;h2 class="text-4xl font-bold text-white text-center mb-12"&gt;The Press Box&lt;/h2&gt;&lt;div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"&gt;&lt;div class="card rounded-xl overflow-hidden flex flex-col"&gt;&lt;img src="https://placehold.co/600x400/1F2937/38BDF8?text=Our+Method" alt="Runner on a trail" class="w-full h-48 object-cover"&gt;&lt;div class="p-6 flex flex-col flex-grow"&gt;&lt;span class="text-sky-400 text-sm font-semibold"&gt;METHODOLOGY&lt;/span&gt;&lt;h4 class="text-xl font-bold text-white mt-2"&gt;Speed Ratings by Reference Runner&lt;/h4&gt;&lt;p class="text-gray-400 mt-2 flex-grow"&gt;The foundational article explaining the "Reference Runner" method.&lt;/p&gt;&lt;button class="mt-4 text-sky-400 font-semibold hover:text-sky-300 self-start article-btn" data-article="methodology"&gt;Read More &amp;rarr;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="card rounded-xl overflow-hidden flex flex-col"&gt;&lt;img src="https://placehold.co/600x400/1F2937/38BDF8?text=Podium+Analysis" alt="Runners on a podium" class="w-full h-48 object-cover"&gt;&lt;div class="p-6 flex flex-col flex-grow"&gt;&lt;span class="text-sky-400 text-sm font-semibold"&gt;DEEP DIVE&lt;/span&gt;&lt;h4 class="text-xl font-bold text-white mt-2"&gt;A Strategic Framework: Palmer Ridge's 2025 Podium Potential&lt;/h4&gt;&lt;p class="text-gray-400 mt-2 flex-grow"&gt;Our flagship analysis that started it all...&lt;/p&gt;&lt;button class="mt-4 text-sky-400 font-semibold hover:text-sky-300 self-start article-btn" data-article="palmer-ridge"&gt;Read More &amp;rarr;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="card rounded-xl overflow-hidden flex flex-col"&gt;&lt;img src="https://placehold.co/600x400/1F2937/38BDF8?text=Race+Preview" alt="Cross country start line" class="w-full h-48 object-cover"&gt;&lt;div class="p-6 flex flex-col flex-grow"&gt;&lt;span class="text-sky-400 text-sm font-semibold"&gt;MEET PREVIEW&lt;/span&gt;&lt;h4 class="text-xl font-bold text-white mt-2"&gt;Liberty Bell Invitational&lt;/h4&gt;&lt;p class="text-gray-400 mt-2 flex-grow"&gt;A deep dive into the state's biggest regular season meet.&lt;/p&gt;&lt;a href="#" class="mt-4 text-sky-400 font-semibold hover:text-sky-300 self-start"&gt;Read More &amp;rarr;&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="clubhouse-view" class="view py-20"&gt;&lt;div class="container mx-auto px-6"&gt;&lt;h2 class="text-4xl font-bold text-white text-center mb-12"&gt;The Clubhouse&lt;/h2&gt;&lt;div class="card rounded-xl p-6 max-w-4xl mx-auto"&gt;&lt;div class="flex justify-between items-center mb-4"&gt;&lt;h3 class="text-2xl font-bold text-white"&gt;Forum Topics&lt;/h3&gt;&lt;button class="bg-sky-500 text-white font-semibold px-4 py-2 rounded-lg btn hover:bg-sky-600 text-sm"&gt;New Topic&lt;/button&gt;&lt;/div&gt;&lt;div class="space-y-2"&gt;&lt;div class="p-4 rounded-lg hover:bg-gray-800 transition-colors duration-200 flex items-center space-x-4"&gt;&lt;img src="https://placehold.co/40x40/374151/9CA3AF?text=CS" alt="User avatar" class="rounded-full"&gt;&lt;div class="flex-1"&gt;&lt;a href="#" class="font-semibold text-white hover:text-sky-400"&gt;5A Boys State Title Predictions&lt;/a&gt;&lt;p class="text-sm text-gray-400"&gt;by Coach Stevens&lt;/p&gt;&lt;/div&gt;&lt;div class="text-right text-sm"&gt;&lt;p class="text-gray-300"&gt;14 Replies&lt;/p&gt;&lt;p class="text-gray-500"&gt;2 hours ago&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="p-4 rounded-lg hover:bg-gray-800 transition-colors duration-200 flex items-center space-x-4"&gt;&lt;img src="https://placehold.co/40x40/374151/9CA3AF?text=RC" alt="User avatar" class="rounded-full"&gt;&lt;div class="flex-1"&gt;&lt;a href="#" class="font-semibold text-white hover:text-sky-400"&gt;Niwot Girls: Can the Dynasty be Challenged?&lt;/a&gt;&lt;p class="text-sm text-gray-400"&gt;by RunCO&lt;/p&gt;&lt;/div&gt;&lt;div class="text-right text-sm"&gt;&lt;p class="text-gray-300"&gt;38 Replies&lt;/p&gt;&lt;p class="text-gray-500"&gt;5 hours ago&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="p-4 rounded-lg hover:bg-gray-800 transition-colors duration-200 flex items-center space-x-4"&gt;&lt;img src="https://placehold.co/40x40/374151/9CA3AF?text=TR" alt="User avatar" class="rounded-full"&gt;&lt;div class="flex-1"&gt;&lt;a href="#" class="font-semibold text-white hover:text-sky-400"&gt;Best XC Courses in Colorado - Ranked&lt;/a&gt;&lt;p class="text-sm text-gray-400"&gt;by TrailRunner88&lt;/p&gt;&lt;/div&gt;&lt;div class="text-right text-sm"&gt;&lt;p class="text-gray-300"&gt;21 Replies&lt;/p&gt;&lt;p class="text-gray-500"&gt;1 day ago&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="about-view" class="view py-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="container mx-auto px-6 max-w-4xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="prose prose-invert lg:prose-xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2&gt;About The Colorado XC Nexus&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;The Colorado XC Nexus was born from a simple idea: the passionate, dedicated, and knowledgeable Colorado cross country community deserves a home that matches its caliber. We are coaches, former athletes, and data nerds who believe that the stories behind the results are just as important as the numbers themselves.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3&gt;Intro to The Nexus&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;This site has a few main types of pages to help you get started:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;strong&gt;Rankings:&lt;/strong&gt; Search and filter individual and team rankings from across the state. Click on any athlete to see their dedicated profile page.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;strong&gt;Simulator:&lt;/strong&gt; Pre-load a meet or build your own from scratch. Teams and runners can be added via the search bar. When you are happy with the field, click "Simulate" and our model will run 1000 simulations of the race to predict the most likely outcomes.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;strong&gt;Articles:&lt;/strong&gt; In-depth analysis, meet previews, and stories from the Colorado XC scene.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;strong&gt;Community:&lt;/strong&gt; Join the discussion with other fans, coaches, and athletes in our forums.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3&gt;Frequently Asked Questions&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;Does the Nexus take into account altitude or short/long courses?&lt;/strong&gt;&lt;br&gt;Yes - this is precisely the point of our analysis. When times are slower/faster because of altitude, course length, hills or weather, all runners are affected. We look at the median difference in performances across hundreds of races to figure out a relative conversion, which we call a Speed Rating. It allows us to compare any performance on any course.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;How are team rosters determined?&lt;/strong&gt;&lt;br&gt;For this initial launch, rosters are based on the top 25 ranked athletes for each school in our database. As we grow, we'll implement a system for coach-submitted rosters to ensure accuracy.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;How often is the data updated?&lt;/strong&gt;&lt;br&gt;We will update the data with new meet results every weekend during the season. Scores for other meets this season may be adjusted as additional data comes in.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- MODALS &amp; OVERLAYS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="modal-overlay" class="modal-overlay"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="methodology-modal" class="modal-content hidden"&gt;&lt;button class="modal-close-btn absolute top-4 right-4 text-gray-400 hover:text-white text-3xl"&gt;&amp;times;&lt;/button&gt;&lt;h2 class="text-3xl font-bold text-white mb-4"&gt;Reference Runners and Cross Country Speed Ratings&lt;/h2&gt;&lt;p class="text-gray-400 mb-6"&gt;By Bill Meylan (Tully Runners)&lt;/p&gt;&lt;div class="prose prose-invert prose-lg text-gray-300 max-w-none"&gt;&lt;p&gt;This article describes the "Reference Runner" method... The whole point of deriving "speed ratings" is to see how fast runners are running relative to each other.&lt;/p&gt;&lt;p&gt;The actual final race times are not important... what matters is the &lt;strong&gt;time difference between runners&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;The essential point - my speed ratings are just numbers that compare how fast runners have run &lt;strong&gt;relative to each other&lt;/strong&gt;. The time difference between runners is the important factor.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="article-modal" class="modal-content hidden"&gt;&lt;button class="modal-close-btn absolute top-4 right-4 text-gray-400 hover:text-white text-3xl"&gt;&amp;times;&lt;/button&gt;&lt;h2 class="text-3xl font-bold text-white mb-4"&gt;A Strategic Framework: Palmer Ridge's 2025 Podium Potential&lt;/h2&gt;&lt;p class="text-gray-400 mb-6"&gt;Published: Aug 31, 2025 | By Gemini Analytical Services&lt;/p&gt;&lt;div class="prose prose-invert prose-lg text-gray-300 max-w-none"&gt;&lt;h3&gt;Abstract&lt;/h3&gt;&lt;p&gt;This document presents a multi-faceted strategic analysis designed to guide the Palmer Ridge High School 4A cross country program toward a top-three podium finish at the 2025 Colorado State Championships...&lt;/p&gt;&lt;h3&gt;1.0 Introduction&lt;/h3&gt;&lt;p&gt;The Colorado 4A State Cross Country Championship is one of the most competitive high school athletic events in the nation. Securing a podium finish requires not only elite talent but also superior strategy, team cohesion, and flawless race-day execution.&lt;/p&gt;&lt;h3&gt;5.0 2025 Virtual State Meet: Results and In-Depth Contender Analysis&lt;/h3&gt;&lt;p&gt;For the **Palmer Ridge Girls**, the analysis identifies two probable outcomes contingent on the performance of a key athlete, Isabella Haas. The team's primary strength is its potential for two elite front-runners, coupled with a solid scoring pack...&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Footer --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer class="bg-gray-900 border-t border-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="container mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>&lt;div class="text-gray-400 text-center md:text-left"&gt;&amp;copy; 2025 The Colorado XC Nexus. All Rights Reserved.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>&lt;div class="flex space-x-4 mt-4 md:mt-0"&gt;&lt;a href="#" class="text-gray-400 hover:text-white"&gt;&lt;svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"&gt;&lt;path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;a href="#" class="text-gray-400 hover:text-white"&gt;&lt;svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"&gt;&lt;path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.345 2.525c.636-.247 1.363-.416 2.427-.465C9.795 2.013 10.148 2 12.315 2zm-1.163 1.943c-1.049.045-1.71.2-2.225.4a3.022 3.022 0 00-1.12 1.12c-.2.515-.355 1.176-.4 2.225-.045 1.021-.056 1.348-.056 3.593s.011 2.572.056 3.593c.045 1.049.2 1.71.4 2.225a3.022 3.022 0 001.12 1.12c.515.2 1.176.355 2.225.4 1.021.045 1.348.056 3.593.056s2.572-.011 3.593-.056c1.049-.045 1.71-.2 2.225-.4a3.022 3.022 0 001.12-1.12c.2-.515.355-1.176.4-2.225.045-1.021.056-1.348.056-3.593s-.011-2.572-.056-3.593c-.045-1.049-.2-1.71-.4-2.225a3.022 3.022 0 00-1.12-1.12c-.515-.2-1.176-.355-2.225-.4-1.021-.045-1.348-.056-3.593-.056s-2.572.011-3.593.056zM12 6.865a5.135 5.135 0 100 10.27 5.135 5.135 0 000-10.27zm0 1.943a3.192 3.192 0 110 6.384 3.192 3.192 0 010-6.384z" clip-rule="evenodd" /&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- DATA STORE ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const rankingsData = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"boys": [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "1", "name": "Oliver Horton", "grade": "12", "school": "Coronado", "time": "15:01.30"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "2", "name": "Trent Gabrielson", "grade": "12", "school": "Thompson Valley", "time": "15:11.00"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "3", "name": "Dylan Blair", "grade": "11", "school": "Eagle Valley", "time": "15:15.40"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "4", "name": "Aiden Le Roux", "grade": "12", "school": "Cheyenne Mountain", "time": "15:18.90"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "5", "name": "Xzavier Campos", "grade": "12", "school": "Coronado", "time": "15:23.50"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "6", "name": "Jay McDonald", "grade": "11", "school": "Summit", "time": "15:30.90"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "7", "name": "Jacob Crisman", "grade": "12", "school": "Thompson Valley", "time": "15:32.00"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "8", "name": "Tyler Blair", "grade": "11", "school": "Eagle Valley", "time": "15:38.30"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "9", "name": "Broly Watts", "grade": "12", "school": "Central (GJ)", "time": "15:39.10"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "10", "name": "Josh Knight", "grade": "12", "school": "Mead", "time": "15:40.40"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "11", "name": "Noah Thompson", "grade": "11", "school": "Lewis-Palmer", "time": "15:44.50"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "12", "name": "Axel Mason", "grade": "10", "school": "Palmer Ridge", "time": "15:45.90"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "13", "name": "Benjamin Olds", "grade": "10", "school": "Palmer Ridge", "time": "15:46.20"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "14", "name": "Isaac Vasquez", "grade": "11", "school": "Thompson Valley", "time": "15:49.00"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "15", "name": "Aiden Ogg", "grade": "11", "school": "Cheyenne Mountain", "time": "15:52.60"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "16", "name": "Asher Parsons", "grade": "12", "school": "Mead", "time": "15:55.10"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "17", "name": "James Grothe", "grade": "12", "school": "Holy Family", "time": "15:56.00"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "18", "name": "John Stanczak", "grade": "12", "school": "Coronado", "time": "15:57.50"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "19", "name": "Rylan Preble", "grade": "11", "school": "Ponderosa", "time": "15:58.20"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "20", "name": "Braxton Oliver", "grade": "11", "school": "Coronado", "time": "15:58.50"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "21", "name": "Levi Russell", "grade": "12", "school": "Pomona", "time": "15:58.80"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "22", "name": "Levi Smela", "grade": "12", "school": "Thompson Valley", "time": "15:59.00"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "23", "name": "Lukas Remeikis", "grade": "11", "school": "Summit", "time": "16:00.70"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "24", "name": "Kiptoo Barmasai", "grade": "12", "school": "Mesa Ridge", "time": "16:01.50"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "25", "name": "Logan Nelson", "grade": "11", "school": "Lutheran", "time": "16:04.90"}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"girls": [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "1", "name": "Izzy Schimmelpfennig", "grade": "12", "school": "Timnath", "time": "17:24.40"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "2", "name": "Raegan McRae", "grade": "11", "school": "Cheyenne Mountain", "time": "17:29.80"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "3", "name": "Addison Michalak", "grade": "9", "school": "Palmer Ridge", "time": "17:39.00"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "4", "name": "Annie Fowler", "grade": "11", "school": "Timnath", "time": "17:43.50"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "5", "name": "Sage Siegrist", "grade": "12", "school": "Central (GJ)", "time": "17:56.10"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "6", "name": "Zoey Foco", "grade": "11", "school": "Ponderosa", "time": "18:08.80"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "7", "name": "Mia Binnings", "grade": "10", "school": "Cheyenne Mountain", "time": "18:09.20"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "8", "name": "Eden DeMino", "grade": "12", "school": "Battle Mountain", "time": "18:10.70"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "9", "name": "Aspen Roberson", "grade": "11", "school": "Palmer", "time": "18:11.20"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "10", "name": "Mackenzie McIntosh", "grade": "12", "school": "Holy Family", "time": "18:14.00"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "11", "name": "Liberty Ley", "grade": "10", "school": "Holy Family", "time": "18:20.00"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "12", "name": "Griffin Stoughton", "grade": "11", "school": "Discovery Canyon", "time": "18:23.10"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "13", "name": "Kayla Broecker", "grade": "12", "school": "Summit", "time": "18:26.80"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "14", "name": "Elle Diedrich", "grade": "10", "school": "Central (GJ)", "time": "18:28.30"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "15", "name": "Ava Mierau", "grade": "12", "school": "Mead", "time": "18:28.40"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "16", "name": "Anabelle Jackson", "grade": "11", "school": "Mesa Ridge", "time": "18:32.60"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "17", "name": "Addison Geraets", "grade": "11", "school": "Timnath", "time": "18:33.80"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "18", "name": "Naomi Hedstrand", "grade": "11", "school": "Palmer Ridge", "time": "18:35.60"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "19", "name": "Lily Dorpinghaus", "grade": "10", "school": "Cheyenne Mountain", "time": "18:39.90"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "20", "name": "Leah Siering", "grade": "12", "school": "Grand Junction", "time": "18:40.10"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "21", "name": "Reagan Duncan", "grade": "11", "school": "Coronado", "time": "18:43.20"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "22", "name": "Sophie Dinse", "grade": "12", "school": "Summit", "time": "18:49.30"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "23", "name": "Alice Lehnherr", "grade": "10", "school": "Thompson Valley", "time": "18:49.80"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "24", "name": "Addisyn Ogg", "grade": "10", "school": "Cheyenne Mountain", "time": "18:50.60"},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{"rank": "25", "name": "Shayla Miller", "grade": "11", "school": "Discovery Canyon", "time": "18:52.20"}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const views = document.querySelectorAll('.view');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const navLinks = document.querySelectorAll('.nav-link');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const mobileMenuButton = document.getElementById('mobile-menu-button');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const mobileMenu = document.getElementById('mobile-menu');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const desktopNav = document.getElementById('desktop-nav');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let performanceChart = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateActiveLink(viewId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const targetView = viewId.replace('-view', '');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>desktopNav.querySelectorAll('a').forEach(link =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>link.classList.remove('active');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (link.dataset.view === targetView) link.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showView(viewId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>views.forEach(view =&gt; view.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(viewId).classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateActiveLink(viewId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.scrollTo(0, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>mobileMenu.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>navLinks.forEach(link =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>link.addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showView(link.dataset.view + '-view');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>mobileMenuButton.addEventListener('click', () =&gt; mobileMenu.classList.toggle('hidden'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateActiveLink('home-view');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Rankings Page Logic ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const genderTabs = document.getElementById('gender-tabs');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const rankingsTableBody = document.getElementById('rankings-table-body');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderRankings(gender) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const data = rankingsData[gender];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rankingsTableBody.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>data.forEach(athlete =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const row = document.createElement('tr');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>row.className = 'border-b border-gray-800';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>row.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td class="p-4 font-bold"&gt;${athlete.rank}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td class="p-4 font-semibold clickable-name" data-gender="${gender}" data-rank="${athlete.rank}"&gt;${athlete.name}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td class="p-4 text-gray-400 hidden sm:table-cell"&gt;${athlete.grade}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td class="p-4 text-gray-300"&gt;${athlete.school}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td class="p-4 font-mono text-gray-300"&gt;${athlete.time}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>rankingsTableBody.appendChild(row);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>genderTabs.addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.target.matches('.tab-btn')) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>genderTabs.querySelector('.active').classList.remove('active');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>e.target.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderRankings(e.target.dataset.gender);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Athlete Profile Logic ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showAthleteProfile(gender, rank) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const athlete = rankingsData[gender].find(a =&gt; a.rank === rank);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!athlete) return;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('athlete-name').textContent = athlete.name;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('athlete-school').textContent = athlete.school;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('athlete-grade').textContent = `Grade: ${athlete.grade}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('athlete-rank').textContent = `#${athlete.rank}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('athlete-time').textContent = athlete.time;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const chartCtx = document.getElementById('performance-chart').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(performanceChart) performanceChart.destroy();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>performanceChart = new Chart(chartCtx, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: 'line',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>labels: ['Aug 15', 'Sep 1', 'Sep 15', 'Oct 1', 'Oct 15'],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>label: 'Speed Rating',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>data: [155, 162, 160, 168, 172], // Mock data</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>borderColor: 'rgb(56, 189, 248)',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>backgroundColor: 'rgba(56, 189, 248, 0.2)',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>tension: 0.3,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>fill: true,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: { scales: { y: { beginAtZero: false, ticks: { color: '#9CA3AF' } }, x: { ticks: { color: '#9CA3AF' } } }, plugins: { legend: { display: false } } }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>showView('athlete-profile-view');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>rankingsTableBody.addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const target = e.target.closest('.clickable-name');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (target) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showAthleteProfile(target.dataset.gender, target.dataset.rank);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('back-to-rankings').addEventListener('click', () =&gt; showView('analytics-view'));</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Simulator Logic ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const teamSelect = document.getElementById('team-select');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const addTeamBtn = document.getElementById('add-team-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const simTeamsList = document.getElementById('sim-teams-list');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const simResultsContainer = document.getElementById('sim-results-container');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const simulateRaceBtn = document.getElementById('simulate-race-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const teamCountEl = document.getElementById('team-count');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let simTeams = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getUniqueTeams(gender) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const teams = rankingsData[gender].map(a =&gt; a.school);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return [...new Set(teams)].sort();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function populateTeamSelect() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const uniqueBoysTeams = getUniqueTeams('boys');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// For simplicity, we'll use boys' teams for the simulator dropdown</p>
+<p class="p1"><span class="Apple-converted-space">            </span>teamSelect.innerHTML = uniqueBoysTeams.map(team =&gt; `&lt;option value="${team}"&gt;${team}&lt;/option&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateSimTeamsList() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>simTeamsList.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>simTeams.forEach(teamName =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const teamEl = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>teamEl.className = 'flex justify-between items-center bg-gray-800 p-2 rounded';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>teamEl.innerHTML = `&lt;span&gt;${teamName}&lt;/span&gt;&lt;button data-team="${teamName}" class="remove-team-btn text-red-500 font-bold text-xl"&gt;&amp;times;&lt;/button&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>simTeamsList.appendChild(teamEl);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>teamCountEl.textContent = simTeams.length;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>simulateRaceBtn.disabled = simTeams.length &lt; 2;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>addTeamBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const selectedTeam = teamSelect.value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (selectedTeam &amp;&amp; !simTeams.includes(selectedTeam)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>simTeams.push(selectedTeam);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateSimTeamsList();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>simTeamsList.addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.target.classList.contains('remove-team-btn')) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const teamToRemove = e.target.dataset.team;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>simTeams = simTeams.filter(t =&gt; t !== teamToRemove);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateSimTeamsList();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>simulateRaceBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Simplified Monte Carlo simulation</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const allRunners = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>simTeams.forEach(teamName =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Using boys data for this simulation example</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const teamRunners = rankingsData.boys.filter(r =&gt; r.school === teamName).slice(0, 7);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>teamRunners.forEach(runner =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const baseRank = parseInt(runner.rank);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Add variability: performance can swing by +/- 15% of their rank</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const simulatedPerformance = baseRank + (Math.random() - 0.5) * (baseRank * 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>allRunners.push({ ...runner, simPerf: simulatedPerformance });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>allRunners.sort((a, b) =&gt; a.simPerf - b.simPerf);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let place = 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>allRunners.forEach(runner =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>runner.simPlace = place++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const teamScores = {};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>simTeams.forEach(t =&gt; { teamScores[t] = { score: 0, runners: 0, displacers: [] }; });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>allRunners.forEach(runner =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const team = runner.school;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (teamScores[team].runners &lt; 5) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>teamScores[team].score += runner.simPlace;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>teamScores[team].runners++;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>teamScores[team].displacers.push(runner.simPlace);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sortedTeams = Object.entries(teamScores).sort((a, b) =&gt; a[1].score - b[1].score);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>simResultsContainer.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;table class="w-full text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;thead&gt;&lt;tr class="border-b border-gray-700"&gt;&lt;th class="p-2"&gt;Place&lt;/th&gt;&lt;th class="p-2"&gt;Team&lt;/th&gt;&lt;th class="p-2"&gt;Score&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${sortedTeams.map(([name, data], index) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr class="border-b border-gray-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="p-2 font-bold"&gt;${index + 1}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="p-2"&gt;${name}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="p-2 font-semibold"&gt;${data.score}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Initial Load ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function initialLoad() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderRankings('boys');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const topBoy = rankingsData.boys[0];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const topGirl = rankingsData.girls[0];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('top-boy-name').textContent = topBoy.name;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('top-boy-school').textContent = topBoy.school;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('top-girl-name').textContent = topGirl.name;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('top-girl-school').textContent = topGirl.school;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>populateTeamSelect();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>initialLoad();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Modal Logic ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const modalOverlay = document.getElementById('modal-overlay');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const modals = { 'methodology': document.getElementById('methodology-modal'), 'palmer-ridge': document.getElementById('article-modal')};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openModal(modalKey) { Object.values(modals).forEach(m =&gt; m.classList.add('hidden')); if (modals[modalKey]) { modals[modalKey].classList.remove('hidden'); modalOverlay.classList.add('active'); } }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeModal() { modalOverlay.classList.remove('active'); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.article-btn').forEach(btn =&gt; btn.addEventListener('click', (e) =&gt; { e.stopPropagation(); openModal(btn.dataset.article); }));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>modalOverlay.addEventListener('click', (e) =&gt; { if (e.target === modalOverlay || e.target.closest('.modal-close-btn')) closeModal(); });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+<p class="p2"><br></p>
+</body>
+</html>
