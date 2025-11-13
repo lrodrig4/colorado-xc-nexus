@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RD Exam Study App - Make Studying Fun!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8 fade-in">
+            <h1 class="text-4xl font-bold text-indigo-900 mb-2">🎓 RD Exam Study Buddy</h1>
+            <p class="text-gray-600">Study smarter, not harder. You've got this!</p>
+        </div>
+
+        <!-- Study Mode Selection -->
+        <div id="mode-selection" class="bg-white rounded-lg shadow-lg p-6 mb-6 fade-in">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Choose Your Study Mode</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button onclick="startMode('flashcards')" class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold py-6 px-4 rounded-lg transform hover:scale-105 transition-all">
+                    <div class="text-3xl mb-2">🎴</div>
+                    <div>Flashcards</div>
+                    <div class="text-sm opacity-90 mt-1">Quick review mode</div>
+                </button>
+                <button onclick="startMode('practice')" class="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white font-semibold py-6 px-4 rounded-lg transform hover:scale-105 transition-all">
+                    <div class="text-3xl mb-2">📝</div>
+                    <div>Practice Quiz</div>
+                    <div class="text-sm opacity-90 mt-1">Test your knowledge</div>
+                </button>
+                <button onclick="startMode('review')" class="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white font-semibold py-6 px-4 rounded-lg transform hover:scale-105 transition-all">
+                    <div class="text-3xl mb-2">📊</div>
+                    <div>Review Missed</div>
+                    <div class="text-sm opacity-90 mt-1">Focus on weak areas</div>
+                </button>
+            </div>
+
+            <!-- Topic Filter -->
+            <div class="mt-6">
+                <label class="block text-gray-700 font-semibold mb-2">Filter by Domain:</label>
+                <select id="topic-filter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                    <option value="all">All Domains</option>
+                    <option value="nutrition-assessment">Nutrition Assessment</option>
+                    <option value="diagnosis">Nutrition Diagnosis</option>
+                    <option value="intervention">Nutrition Intervention</option>
+                    <option value="monitoring">Monitoring & Evaluation</option>
+                    <option value="foodservice">Food Service Management</option>
+                    <option value="management">Management & Leadership</option>
+                    <option value="biochemistry">Biochemistry & Metabolism</option>
+                    <option value="clinical">Clinical Nutrition</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div id="stats-dashboard" class="bg-white rounded-lg shadow-lg p-6 mb-6 fade-in">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">📈 Your Progress</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-indigo-600" id="total-studied">0</div>
+                    <div class="text-sm text-gray-600">Questions Studied</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-green-600" id="correct-count">0</div>
+                    <div class="text-sm text-gray-600">Correct</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-red-600" id="incorrect-count">0</div>
+                    <div class="text-sm text-gray-600">To Review</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-purple-600" id="accuracy-rate">0%</div>
+                    <div class="text-sm text-gray-600">Accuracy</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Study Area -->
+        <div id="study-area" class="hidden">
+            <!-- Progress Bar -->
+            <div class="bg-white rounded-lg shadow-lg p-4 mb-4">
+                <div class="flex justify-between text-sm text-gray-600 mb-2">
+                    <span>Progress</span>
+                    <span id="progress-text">0/0</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="progress-bar" class="progress-bar bg-gradient-to-r from-indigo-500 to-purple-500 h-3 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Flashcard Mode -->
+            <div id="flashcard-container" class="hidden">
+                <div class="flip-card" id="flip-card">
+                    <div class="flip-card-inner relative">
+                        <div class="flip-card-front absolute w-full">
+                            <div class="bg-white rounded-lg shadow-lg p-8 min-h-[400px] flex flex-col">
+                                <div class="text-sm text-indigo-600 font-semibold mb-2" id="card-domain">Domain</div>
+                                <div class="flex-1 flex items-center justify-center">
+                                    <p class="text-xl text-gray-800 text-center" id="card-question">Question will appear here</p>
+                                </div>
+                                <button onclick="flipCard()" class="mt-4 bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg">
+                                    Show Answer 👁️
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flip-card-back absolute w-full">
+                            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-lg shadow-lg p-8 min-h-[400px] flex flex-col">
+                                <div class="text-sm font-semibold mb-2 opacity-90">Answer:</div>
+                                <div class="flex-1 flex items-center justify-center">
+                                    <p class="text-lg text-center" id="card-answer">Answer will appear here</p>
+                                </div>
+                                <div class="mt-4 grid grid-cols-2 gap-4">
+                                    <button onclick="markCard('correct')" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg">
+                                        ✓ Got it!
+                                    </button>
+                                    <button onclick="markCard('incorrect')" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-lg">
+                                        ✗ Review later
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Mode -->
+            <div id="quiz-container" class="hidden">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <div class="text-sm text-indigo-600 font-semibold mb-2" id="quiz-domain">Domain</div>
+                    <p class="text-xl text-gray-800 mb-6" id="quiz-question">Question will appear here</p>
+                    <div id="quiz-options" class="space-y-3">
+                        <!-- Options will be inserted here -->
+                    </div>
+                    <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-lg"></div>
+                    <button id="quiz-next" onclick="nextQuestion()" class="hidden mt-4 w-full bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg">
+                        Next Question →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="mt-6 flex justify-center">
+                <button onclick="endStudySession()" class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-2 px-6 rounded-lg">
+                    End Session
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="hidden">
+            <div class="bg-white rounded-lg shadow-lg p-8 text-center fade-in">
+                <div class="text-6xl mb-4" id="results-emoji">🎉</div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-4" id="results-title">Great job!</h2>
+                <p class="text-xl text-gray-600 mb-6" id="results-message">You're making excellent progress!</p>
+                <div class="bg-indigo-50 rounded-lg p-6 mb-6">
+                    <div class="text-4xl font-bold text-indigo-600 mb-2" id="results-score">0/0</div>
+                    <div class="text-gray-600">Questions Correct</div>
+                </div>
+                <button onclick="location.reload()" class="bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white font-semibold py-3 px-8 rounded-lg">
+                    Study More
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Study Questions Database
+        const studyQuestions = [
+            // Nutrition Assessment
+            {
+                domain: "nutrition-assessment",
+                domainName: "Nutrition Assessment",
+                question: "What is the best indicator of visceral protein status in a critically ill patient?",
+                answer: "Prealbumin (transthyretin) with a half-life of 2-3 days is the best indicator of visceral protein status in acute care settings.",
+                options: ["Albumin", "Prealbumin", "Transferrin", "C-reactive protein"],
+                correctOption: 1
+            },
+            {
+                domain: "nutrition-assessment",
+                domainName: "Nutrition Assessment",
+                question: "What is the most accurate method to assess body composition in obese individuals?",
+                answer: "DEXA (Dual-energy X-ray absorptiometry) is considered the gold standard for body composition assessment, providing accurate measurements of fat mass, lean mass, and bone mineral density.",
+                options: ["Bioelectrical impedance", "DEXA scan", "Skinfold measurements", "BMI calculation"],
+                correctOption: 1
+            },
+            {
+                domain: "nutrition-assessment",
+                domainName: "Nutrition Assessment",
+                question: "What does an elevated BUN:Creatinine ratio (>20:1) typically indicate?",
+                answer: "An elevated BUN:Creatinine ratio typically indicates dehydration, high protein intake, GI bleeding, or catabolic state. Normal ratio is 10:1 to 20:1.",
+                options: ["Kidney disease", "Dehydration", "Liver failure", "Low protein intake"],
+                correctOption: 1
+            },
+
+            // Nutrition Diagnosis
+            {
+                domain: "diagnosis",
+                domainName: "Nutrition Diagnosis",
+                question: "What is the correct format for a PES statement?",
+                answer: "PES format: Problem (P) related to Etiology (E) as evidenced by Signs/Symptoms (S). Example: 'Inadequate oral intake related to difficulty swallowing as evidenced by 10% weight loss in 1 month.'",
+                options: ["Problem, Etiology, Solution", "Problem, Etiology, Signs/Symptoms", "Plan, Execute, Support", "Protein, Energy, Supplements"],
+                correctOption: 1
+            },
+            {
+                domain: "diagnosis",
+                domainName: "Nutrition Diagnosis",
+                question: "Which nutrition diagnostic term describes excessive nutrient intake?",
+                answer: "NI-3.1 Excessive energy intake, or other NI-3.x codes describe excessive intake of various nutrients. The NI domain covers intake-related diagnoses.",
+                options: ["NB (Behavioral)", "NC (Clinical)", "NI (Intake)", "NO (Outcomes)"],
+                correctOption: 2
+            },
+
+            // Nutrition Intervention
+            {
+                domain: "intervention",
+                domainName: "Nutrition Intervention",
+                question: "What is the protein requirement for a patient with stage 3-4 chronic kidney disease (not on dialysis)?",
+                answer: "For CKD stage 3-4 (not on dialysis), protein is restricted to 0.6-0.8 g/kg/day to slow progression of kidney disease while preventing malnutrition.",
+                options: ["0.6-0.8 g/kg/day", "0.8-1.0 g/kg/day", "1.2-1.5 g/kg/day", "1.5-2.0 g/kg/day"],
+                correctOption: 0
+            },
+            {
+                domain: "intervention",
+                domainName: "Nutrition Intervention",
+                question: "What type of fiber is best for managing diarrhea?",
+                answer: "Soluble fiber (pectin, psyllium, oats) is best for managing diarrhea as it absorbs water and adds bulk to stool. Insoluble fiber may worsen diarrhea.",
+                options: ["Insoluble fiber", "Soluble fiber", "Resistant starch", "All types equally"],
+                correctOption: 1
+            },
+            {
+                domain: "intervention",
+                domainName: "Nutrition Intervention",
+                question: "What is the recommended feeding progression for acute pancreatitis?",
+                answer: "Current evidence supports early enteral nutrition (within 24-48 hours) via oral or nasogastric route with a low-fat diet, rather than prolonged NPO status. This reduces complications and hospital stay.",
+                options: ["NPO for 7 days", "Early enteral nutrition (24-48h)", "Parenteral nutrition only", "Clear liquids for 5 days"],
+                correctOption: 1
+            },
+
+            // Monitoring & Evaluation
+            {
+                domain: "monitoring",
+                domainName: "Monitoring & Evaluation",
+                question: "How often should nutritional status be reassessed in acute care settings?",
+                answer: "In acute care, nutritional status should be reassessed every 7-14 days for stable patients, or more frequently (daily to every 3 days) for unstable or critically ill patients.",
+                options: ["Daily", "Every 7-14 days for stable patients", "Every 30 days", "Only at admission and discharge"],
+                correctOption: 1
+            },
+            {
+                domain: "monitoring",
+                domainName: "Monitoring & Evaluation",
+                question: "What lab value best indicates zinc deficiency?",
+                answer: "Serum zinc levels, along with clinical signs (impaired wound healing, hair loss, altered taste, diarrhea) are used to diagnose zinc deficiency. Plasma zinc <70 mcg/dL indicates deficiency.",
+                options: ["Hemoglobin", "Albumin", "Serum zinc", "Ferritin"],
+                correctOption: 2
+            },
+
+            // Food Service Management
+            {
+                domain: "foodservice",
+                domainName: "Food Service Management",
+                question: "What is the minimum internal temperature for cooking ground beef to ensure safety?",
+                answer: "Ground beef must reach 155°F (68°C) for 15 seconds to kill harmful bacteria like E. coli. Some states allow 145°F if ground in-house from whole cuts.",
+                options: ["135°F", "145°F", "155°F", "165°F"],
+                correctOption: 2
+            },
+            {
+                domain: "foodservice",
+                domainName: "Food Service Management",
+                question: "What is the maximum time food can be in the temperature danger zone (41°F-135°F)?",
+                answer: "Food should not be in the danger zone (41°F-135°F) for more than 4 hours cumulative time to prevent bacterial growth.",
+                options: ["2 hours", "4 hours", "6 hours", "8 hours"],
+                correctOption: 1
+            },
+            {
+                domain: "foodservice",
+                domainName: "Food Service Management",
+                question: "What HACCP principle involves establishing critical limits?",
+                answer: "HACCP Principle 3 is establishing critical limits for each critical control point (CCP). The 7 HACCP principles guide food safety management systems.",
+                options: ["Principle 1", "Principle 3", "Principle 5", "Principle 7"],
+                correctOption: 1
+            },
+
+            // Management & Leadership
+            {
+                domain: "management",
+                domainName: "Management & Leadership",
+                question: "What leadership style involves high concern for both people and production?",
+                answer: "Team Management (9,9 on Blake-Mouton Grid) shows high concern for both people and production, promoting collaboration and achieving goals through committed people.",
+                options: ["Autocratic", "Laissez-faire", "Team management", "Country club management"],
+                correctOption: 2
+            },
+            {
+                domain: "management",
+                domainName: "Management & Leadership",
+                question: "What is the purpose of a SWOT analysis?",
+                answer: "SWOT analysis examines Strengths, Weaknesses (internal factors), Opportunities, and Threats (external factors) to guide strategic planning and decision-making.",
+                options: ["Evaluate employee performance", "Strategic planning assessment", "Budget forecasting", "Quality assurance"],
+                correctOption: 1
+            },
+            {
+                domain: "management",
+                domainName: "Management & Leadership",
+                question: "What is the break-even point in financial management?",
+                answer: "Break-even point is where total revenue equals total costs (fixed + variable). At this point, there is no profit or loss. Sales above this point generate profit.",
+                options: ["When revenue exceeds costs by 50%", "When total revenue equals total costs", "When variable costs are minimized", "When fixed costs are paid off"],
+                correctOption: 1
+            },
+
+            // Biochemistry & Metabolism
+            {
+                domain: "biochemistry",
+                domainName: "Biochemistry & Metabolism",
+                question: "What is the primary function of the Krebs cycle (citric acid cycle)?",
+                answer: "The Krebs cycle oxidizes acetyl-CoA to produce ATP, NADH, and FADH2 for energy production. It's the central metabolic pathway connecting carbohydrate, fat, and protein metabolism.",
+                options: ["Glycolysis", "Energy production (ATP, NADH, FADH2)", "Protein synthesis", "Fat storage"],
+                correctOption: 1
+            },
+            {
+                domain: "biochemistry",
+                domainName: "Biochemistry & Metabolism",
+                question: "Which vitamin is required as a coenzyme for transamination reactions?",
+                answer: "Vitamin B6 (pyridoxine/pyridoxal phosphate) is the coenzyme for transamination reactions, which transfer amino groups in amino acid metabolism.",
+                options: ["Vitamin B1 (Thiamin)", "Vitamin B6 (Pyridoxine)", "Vitamin B12 (Cobalamin)", "Folate"],
+                correctOption: 1
+            },
+            {
+                domain: "biochemistry",
+                domainName: "Biochemistry & Metabolism",
+                question: "What metabolic pathway is impaired in phenylketonuria (PKU)?",
+                answer: "PKU is caused by deficiency of phenylalanine hydroxylase, which converts phenylalanine to tyrosine. This leads to phenylalanine accumulation, requiring dietary restriction.",
+                options: ["Glycolysis", "Phenylalanine to tyrosine conversion", "Beta-oxidation", "Gluconeogenesis"],
+                correctOption: 1
+            },
+
+            // Clinical Nutrition
+            {
+                domain: "clinical",
+                domainName: "Clinical Nutrition",
+                question: "What is the recommended carbohydrate intake for someone with diabetes?",
+                answer: "Carbohydrate intake should be individualized based on eating patterns, preferences, and metabolic goals. Generally 45-60g per meal is a starting point, with emphasis on quality and consistency.",
+                options: ["Eliminate all carbs", "45-60g per meal (individualized)", "100g per meal", "No restriction needed"],
+                correctOption: 1
+            },
+            {
+                domain: "clinical",
+                domainName: "Clinical Nutrition",
+                question: "What dietary modification is recommended for gastroparesis?",
+                answer: "Gastroparesis management includes small frequent meals, low fat (delays gastric emptying), low fiber (if solid emptying is delayed), and liquid/pureed consistency for better tolerance.",
+                options: ["High fiber, high fat", "Small frequent meals, low fat, low fiber", "Large meals, 3x/day", "High protein, high fiber"],
+                correctOption: 1
+            },
+            {
+                domain: "clinical",
+                domainName: "Clinical Nutrition",
+                question: "What is the first-line dietary approach for managing IBS?",
+                answer: "The low FODMAP diet is first-line dietary management for IBS, restricting fermentable oligosaccharides, disaccharides, monosaccharides, and polyols, followed by systematic reintroduction.",
+                options: ["Gluten-free diet", "Low FODMAP diet", "High fiber diet", "Elimination diet"],
+                correctOption: 1
+            },
+            {
+                domain: "clinical",
+                domainName: "Clinical Nutrition",
+                question: "What is the protein requirement for hemodialysis patients?",
+                answer: "Hemodialysis patients need 1.2-1.3 g/kg/day protein (higher than CKD pre-dialysis) due to protein losses during dialysis and increased catabolism.",
+                options: ["0.6-0.8 g/kg/day", "0.8-1.0 g/kg/day", "1.2-1.3 g/kg/day", "2.0 g/kg/day"],
+                correctOption: 2
+            },
+
+            // More Nutrition Assessment
+            {
+                domain: "nutrition-assessment",
+                domainName: "Nutrition Assessment",
+                question: "What is the Subjective Global Assessment (SGA) used for?",
+                answer: "SGA is a clinical tool that assesses nutritional status through patient history (weight change, intake, symptoms) and physical exam (muscle wasting, edema). It classifies patients as well-nourished, moderately malnourished, or severely malnourished.",
+                options: ["Measuring body fat percentage", "Clinical nutritional status assessment", "Calculating energy needs", "Diagnosing vitamin deficiencies"],
+                correctOption: 1
+            },
+            {
+                domain: "nutrition-assessment",
+                domainName: "Nutrition Assessment",
+                question: "What does a high hemoglobin A1c indicate?",
+                answer: "Hemoglobin A1c reflects average blood glucose over 2-3 months. Values ≥6.5% indicate diabetes, 5.7-6.4% indicates prediabetes, and <5.7% is normal.",
+                options: ["Recent blood sugar levels (24h)", "Average blood glucose over 2-3 months", "Iron deficiency", "Vitamin B12 status"],
+                correctOption: 1
+            },
+
+            // More Clinical Nutrition
+            {
+                domain: "clinical",
+                domainName: "Clinical Nutrition",
+                question: "What is refeeding syndrome and who is at risk?",
+                answer: "Refeeding syndrome occurs when nutrition is reintroduced too quickly after starvation, causing dangerous shifts in electrolytes (↓phosphorus, potassium, magnesium). At risk: prolonged fasting, anorexia nervosa, chronic alcoholism, severe weight loss.",
+                options: ["Food allergies after fasting", "Electrolyte shifts during refeeding after starvation", "Vitamin toxicity from supplements", "Protein intolerance"],
+                correctOption: 1
+            },
+            {
+                domain: "clinical",
+                domainName: "Clinical Nutrition",
+                question: "What dietary fat modification is recommended for patients with malabsorption?",
+                answer: "MCT (Medium Chain Triglycerides) oil is recommended for fat malabsorption because MCTs are absorbed directly into the portal blood without requiring bile salts or pancreatic lipase, bypassing the normal fat absorption process.",
+                options: ["Increase saturated fat", "Use MCT oil", "Eliminate all fats", "Increase omega-3 fatty acids only"],
+                correctOption: 1
+            },
+            {
+                domain: "clinical",
+                domainName: "Clinical Nutrition",
+                question: "What is the recommended sodium intake for patients with heart failure?",
+                answer: "Sodium restriction to 2-3 grams per day (2000-3000mg) is recommended for heart failure to reduce fluid retention and cardiovascular stress. Severe restriction (<2g) may be used in advanced cases.",
+                options: ["No restriction", "2-3 grams/day", "5-6 grams/day", "Eliminate all sodium"],
+                correctOption: 1
+            },
+
+            // More Biochemistry
+            {
+                domain: "biochemistry",
+                domainName: "Biochemistry & Metabolism",
+                question: "What is the role of carnitine in metabolism?",
+                answer: "Carnitine transports long-chain fatty acids across the mitochondrial membrane for beta-oxidation (fat burning). Without adequate carnitine, fatty acids cannot be oxidized for energy.",
+                options: ["Glucose storage", "Transporting fatty acids into mitochondria", "Protein synthesis", "Vitamin absorption"],
+                correctOption: 1
+            },
+            {
+                domain: "biochemistry",
+                domainName: "Biochemistry & Metabolism",
+                question: "Which vitamin is essential for calcium absorption?",
+                answer: "Vitamin D (calcitriol) is essential for calcium absorption in the intestines. It also regulates blood calcium levels and bone metabolism.",
+                options: ["Vitamin A", "Vitamin D", "Vitamin E", "Vitamin K"],
+                correctOption: 1
+            },
+
+            // More Food Service
+            {
+                domain: "foodservice",
+                domainName: "Food Service Management",
+                question: "What is the proper sequence for washing dishes in a 3-compartment sink?",
+                answer: "The proper sequence is: 1) Wash in hot soapy water, 2) Rinse in clean water, 3) Sanitize in chemical sanitizer or hot water (171°F for 30 sec), 4) Air dry.",
+                options: ["Rinse, wash, sanitize", "Wash, rinse, sanitize", "Sanitize, wash, rinse", "Wash, sanitize, rinse"],
+                correctOption: 1
+            },
+            {
+                domain: "foodservice",
+                domainName: "Food Service Management",
+                question: "What is the edible portion (EP) cost if the as-purchased (AP) cost is $5.00/lb and the yield is 80%?",
+                answer: "EP cost = AP cost ÷ Yield percentage. $5.00 ÷ 0.80 = $6.25/lb. This accounts for waste and trimmings.",
+                options: ["$4.00/lb", "$5.00/lb", "$6.25/lb", "$7.50/lb"],
+                correctOption: 2
+            },
+
+            // More Management
+            {
+                domain: "management",
+                domainName: "Management & Leadership",
+                question: "What is the span of control in management?",
+                answer: "Span of control refers to the number of employees a manager directly supervises. Optimal span varies (typically 5-10 in complex work) based on task complexity, employee competence, and management style.",
+                options: ["Budget management authority", "Number of direct reports", "Geographic territory managed", "Years of management experience"],
+                correctOption: 1
+            },
+            {
+                domain: "management",
+                domainName: "Management & Leadership",
+                question: "What is the difference between formative and summative evaluation?",
+                answer: "Formative evaluation is ongoing during a program to improve it (process-focused). Summative evaluation occurs at the end to determine overall effectiveness and outcomes (results-focused).",
+                options: ["Formative is ongoing; summative is final", "Formative is for managers; summative for staff", "Formative is informal; summative is formal", "No difference"],
+                correctOption: 0
+            }
+        ];
+
+        // Application State
+        let currentMode = null;
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let sessionStats = {
+            correct: 0,
+            incorrect: 0,
+            total: 0
+        };
+        let overallStats = JSON.parse(localStorage.getItem('rdExamStats')) || {
+            totalStudied: 0,
+            correct: 0,
+            incorrect: 0,
+            missedQuestions: []
+        };
+
+        // Initialize
+        updateStatsDisplay();
+
+        function updateStatsDisplay() {
+            document.getElementById('total-studied').textContent = overallStats.totalStudied;
+            document.getElementById('correct-count').textContent = overallStats.correct;
+            document.getElementById('incorrect-count').textContent = overallStats.missedQuestions.length;
+            const accuracy = overallStats.totalStudied > 0
+                ? Math.round((overallStats.correct / overallStats.totalStudied) * 100)
+                : 0;
+            document.getElementById('accuracy-rate').textContent = accuracy + '%';
+        }
+
+        function startMode(mode) {
+            currentMode = mode;
+            const topicFilter = document.getElementById('topic-filter').value;
+
+            // Filter questions
+            if (mode === 'review') {
+                currentQuestions = studyQuestions.filter(q =>
+                    overallStats.missedQuestions.includes(studyQuestions.indexOf(q))
+                );
+                if (currentQuestions.length === 0) {
+                    alert('🎉 Great news! You have no questions to review. Try practicing more questions first!');
+                    return;
+                }
+            } else {
+                currentQuestions = topicFilter === 'all'
+                    ? [...studyQuestions]
+                    : studyQuestions.filter(q => q.domain === topicFilter);
+            }
+
+            // Shuffle questions
+            currentQuestions = currentQuestions.sort(() => Math.random() - 0.5);
+            currentIndex = 0;
+            sessionStats = { correct: 0, incorrect: 0, total: 0 };
+
+            // Show study area
+            document.getElementById('mode-selection').classList.add('hidden');
+            document.getElementById('study-area').classList.remove('hidden');
+
+            if (mode === 'flashcards' || mode === 'review') {
+                document.getElementById('flashcard-container').classList.remove('hidden');
+                document.getElementById('quiz-container').classList.add('hidden');
+                showFlashcard();
+            } else {
+                document.getElementById('flashcard-container').classList.add('hidden');
+                document.getElementById('quiz-container').classList.remove('hidden');
+                showQuizQuestion();
+            }
+
+            updateProgress();
+        }
+
+        function showFlashcard() {
+            if (currentIndex >= currentQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const question = currentQuestions[currentIndex];
+            document.getElementById('card-domain').textContent = question.domainName;
+            document.getElementById('card-question').textContent = question.question;
+            document.getElementById('card-answer').textContent = question.answer;
+
+            // Reset flip
+            document.getElementById('flip-card').classList.remove('flipped');
+            updateProgress();
+        }
+
+        function flipCard() {
+            document.getElementById('flip-card').classList.toggle('flipped');
+        }
+
+        function markCard(result) {
+            const questionIndex = studyQuestions.indexOf(currentQuestions[currentIndex]);
+
+            sessionStats.total++;
+            overallStats.totalStudied++;
+
+            if (result === 'correct') {
+                sessionStats.correct++;
+                overallStats.correct++;
+                // Remove from missed if it was there
+                overallStats.missedQuestions = overallStats.missedQuestions.filter(i => i !== questionIndex);
+            } else {
+                sessionStats.incorrect++;
+                // Add to missed if not already there
+                if (!overallStats.missedQuestions.includes(questionIndex)) {
+                    overallStats.missedQuestions.push(questionIndex);
+                }
+            }
+
+            localStorage.setItem('rdExamStats', JSON.stringify(overallStats));
+            updateStatsDisplay();
+
+            currentIndex++;
+            showFlashcard();
+        }
+
+        function showQuizQuestion() {
+            if (currentIndex >= currentQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const question = currentQuestions[currentIndex];
+            document.getElementById('quiz-domain').textContent = question.domainName;
+            document.getElementById('quiz-question').textContent = question.question;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'w-full text-left p-4 border-2 border-gray-300 rounded-lg hover:border-indigo-500 hover:bg-indigo-50 transition-all';
+                button.textContent = option;
+                button.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+
+            updateProgress();
+        }
+
+        function checkAnswer(selectedIndex) {
+            const question = currentQuestions[currentIndex];
+            const questionIndex = studyQuestions.indexOf(question);
+            const isCorrect = selectedIndex === question.correctOption;
+
+            sessionStats.total++;
+            overallStats.totalStudied++;
+
+            const feedback = document.getElementById('quiz-feedback');
+            const buttons = document.getElementById('quiz-options').children;
+
+            // Disable all buttons
+            Array.from(buttons).forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-500', 'hover:bg-indigo-50');
+                if (idx === question.correctOption) {
+                    btn.classList.add('border-green-500', 'bg-green-50');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('border-red-500', 'bg-red-50');
+                }
+            });
+
+            if (isCorrect) {
+                sessionStats.correct++;
+                overallStats.correct++;
+                feedback.className = 'mt-6 p-4 rounded-lg bg-green-100 border-2 border-green-500';
+                feedback.innerHTML = '<div class="font-semibold text-green-800 mb-2">✓ Correct! Well done!</div><div class="text-green-700">' + question.answer + '</div>';
+                overallStats.missedQuestions = overallStats.missedQuestions.filter(i => i !== questionIndex);
+            } else {
+                sessionStats.incorrect++;
+                feedback.className = 'mt-6 p-4 rounded-lg bg-red-100 border-2 border-red-500';
+                feedback.innerHTML = '<div class="font-semibold text-red-800 mb-2">✗ Not quite right</div><div class="text-red-700">' + question.answer + '</div>';
+                if (!overallStats.missedQuestions.includes(questionIndex)) {
+                    overallStats.missedQuestions.push(questionIndex);
+                }
+            }
+
+            feedback.classList.remove('hidden');
+            document.getElementById('quiz-next').classList.remove('hidden');
+
+            localStorage.setItem('rdExamStats', JSON.stringify(overallStats));
+            updateStatsDisplay();
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            showQuizQuestion();
+        }
+
+        function updateProgress() {
+            const progress = (currentIndex / currentQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = currentIndex + '/' + currentQuestions.length;
+        }
+
+        function endStudySession() {
+            if (sessionStats.total > 0) {
+                showResults();
+            } else {
+                location.reload();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('study-area').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+
+            const score = sessionStats.correct;
+            const total = sessionStats.total;
+            const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
+
+            document.getElementById('results-score').textContent = score + '/' + total;
+
+            if (percentage >= 80) {
+                document.getElementById('results-emoji').textContent = '🎉';
+                document.getElementById('results-title').textContent = 'Excellent work!';
+                document.getElementById('results-message').textContent = "You're crushing it! Keep up the great study habits!";
+            } else if (percentage >= 60) {
+                document.getElementById('results-emoji').textContent = '👍';
+                document.getElementById('results-title').textContent = 'Good job!';
+                document.getElementById('results-message').textContent = "You're making solid progress. Review those tricky topics!";
+            } else {
+                document.getElementById('results-emoji').textContent = '💪';
+                document.getElementById('results-title').textContent = 'Keep going!';
+                document.getElementById('results-message').textContent = "Every study session counts. You've got this!";
+            }
+        }
+    </script>
+</body>
+</html>
